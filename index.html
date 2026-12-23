@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>NJ NICS queue over time</title>
 <style>
   :root { color-scheme: light dark; --bg:#f7f6f3; --ink:#1c1c1c; --muted:#5c5c5c; --line:#d9d6cf; --card:#fff; --q:#1f5fbf; --d:#c47b12; }
@@ -49,7 +52,7 @@
 <body>
 <main>
   <h1>NJ NICS queue over time</h1>
-  <p>New Jersey State Police background-check queue, from June 2020 through December 22, 2026. The latest report shows <strong>3,472 checks waiting</strong> and the unit <strong>9 days behind</strong>, working on submissions from Sunday, December 13.</p>
+  <p>New Jersey State Police background-check queue, from June 2020 through December 22, 2026. The latest report shows <strong>3,472 background checks waiting</strong> and the unit <strong>9 days behind</strong>, working on submissions from Sunday, December 13.</p>
   <div class="tabs" role="tablist">
     <button type="button" data-view="recent" aria-pressed="true">Since May</button>
     <button type="button" data-view="year" aria-pressed="false">2026</button>
@@ -57,27 +60,27 @@
   </div>
   <p class="muted" id="note"></p>
 
-  <h2>Checks waiting in the queue</h2>
-  <div class="chart"><svg id="queue" viewBox="0 0 960 400" role="img" aria-label="Checks waiting in the NJ NICS queue, with New Jersey shooting victims per quarter on the right axis"></svg></div>
+  <h2>Background checks waiting in the queue</h2>
+  <div class="chart"><svg id="queue" viewBox="0 0 960 400" role="img" aria-label="Background checks waiting in the NJ NICS queue, with New Jersey shooting victims per quarter on the right axis"></svg></div>
   <div class="legend" id="legend-queue"></div>
 
   <h2>Days behind</h2>
-  <div class="chart"><svg id="days" viewBox="0 0 960 360" role="img" aria-label="Days behind on NJ NICS checks, with New Jersey shooting victims per quarter on the right axis"></svg></div>
+  <div class="chart"><svg id="days" viewBox="0 0 960 360" role="img" aria-label="Days behind on NJ NICS background checks, with New Jersey shooting victims per quarter on the right axis"></svg></div>
   <div class="legend" id="legend-days"></div>
 
   <h2>Why the recent spike</h2>
-  <p>The queue climbed through November and peaked at 3,730 checks on December 14. The State Police haven’t given a reason, but holiday closures have caused backlogs before, and this one is about twice last December’s peak.</p>
+  <p>The queue climbed through November and peaked at 3,730 background checks on December 14. The State Police haven’t given a reason, but holiday closures have caused backlogs before, and this one is about twice last December’s peak.</p>
   <p class="small">Green line: quarterly NJ shooting victims, from the <a href="https://www.njoag.gov/shooting-data/">NJ Attorney General’s shooting data</a>.</p>
 
   <details class="more">
     <summary>Why this spike?</summary>
-    <p>The climb started in November, not overnight. On October 30 the queue was 60 checks and 1 day behind. By November 16 it was 1,890 checks and 5 days behind, and by December 2 it was 2,972 checks and 7 days behind. It peaked at 3,730 checks and 9 days behind on December 14.</p>
-    <p>The State Police have not published a reason for this particular jump. The timing lines up with the holiday stretch: the unit is closed Sundays and state holidays, including Thanksgiving on November 26 and Christmas on December 25. Holiday seasons have produced backlogs before. Last December was smaller, though: the queue peaked at 1,785 checks and 7 days behind on December 29, 2025. This December is closer to the winter 2022–23 backlog, which reached 9 days and about 3,350 checks.</p>
+    <p>The climb started in November, not overnight. On October 30 the queue was 60 background checks and 1 day behind. By November 16 it was 1,890 background checks and 5 days behind, and by December 2 it was 2,972 background checks and 7 days behind. It peaked at 3,730 background checks and 9 days behind on December 14.</p>
+    <p>The State Police have not published a reason for this particular jump. The timing lines up with the holiday stretch: the unit is closed Sundays and state holidays, including Thanksgiving on November 26 and Christmas on December 25. Holiday seasons have produced backlogs before. Last December was smaller, though: the queue peaked at 1,785 background checks and 7 days behind on December 29, 2025. This December is closer to the winter 2022–23 backlog, which reached 9 days and about 3,350 background checks.</p>
   </details>
 
   <details class="more" id="spikes">
     <summary>Earlier spikes</summary>
-    <p class="small muted">Markers 1, 2 and 3 on the checks-waiting chart are the three spikes below.</p>
+    <p class="small muted">Markers 1, 2 and 3 on the background-checks-waiting chart are the three spikes below.</p>
     <p class="small muted">The “Since 2020” view plots monthly averages, so a single-day peak sits above the month’s plotted point. Peak figures below are from daily reports.</p>
     <ol class="spikes small">
       <li><strong>January 2021: peak of 4,893 waiting on January 11, 2021.</strong> The climb started in late December 2020, peaked five days after January 6, 2021, and was already falling before the January 20 inauguration. News coverage tied the national January 2021 buying surge to January 6, Democrats winning the Senate, and the coming inauguration.</li>
@@ -164,7 +167,7 @@
   <p class="small muted">Source: New Jersey Attorney General, New Jersey Shooting Data dashboard, which covers shootings reported to the NJ State Police Regional Operations Intelligence Center from January 1, 2013 through September 30, 2026, as of October 9, 2026. The dashboard’s yearly totals for 2023 (924), 2024 (778) and 2025 (559) match the figures state officials announced in January 2026.</p>
 
   <footer class="muted">
-    Source: <a href="https://www.njnics.com/">NJ NICS Research Center</a>, compiled from New Jersey State Police NICS notices. When a day had more than one notice, the later one is used. March and April 2026 have no reports in this history. The “Since 2020” view uses monthly averages. This does not show where one person’s check sits in line. Shooting victims: <a href="https://www.njoag.gov/shooting-data/">New Jersey Shooting Data</a>, New Jersey Attorney General.
+    Source: <a href="https://www.njnics.com/">NJ NICS Research Center</a>, compiled from New Jersey State Police NICS notices. When a day had more than one notice, the later one is used. March and April 2026 have no reports in this history. The “Since 2020” view uses monthly averages. This does not show where one person’s background check sits in line. Shooting victims: <a href="https://www.njoag.gov/shooting-data/">New Jersey Shooting Data</a>, New Jersey Attorney General.
   </footer>
 </main>
 <script>
@@ -271,7 +274,7 @@ function show(view) {
   const qmax = niceMax(Math.max(...set.queue));
   draw(document.getElementById("queue"), set.queue, set.labels, cs.getPropertyValue("--q").trim() || "#1f5fbf", qmax, { shoot, shootColor, markColor, spikes: view === "all", dates: set.dates });
   draw(document.getElementById("days"), set.days, set.labels, cs.getPropertyValue("--d").trim() || "#c47b12", 10, { shoot, shootColor, markColor, spikes: false, dates: set.dates });
-  const qLegend = `<span><i class="sw" style="background:var(--q)"></i>Checks waiting (left axis)</span><span><i class="sw" style="background:var(--s)"></i>NJ shooting victims per quarter (right axis)</span>` + (view === "all" ? `<span><i class="sw dash"></i>Numbered queue spikes, explained below</span>` : "");
+  const qLegend = `<span><i class="sw" style="background:var(--q)"></iBackground checks waiting (left axis)</span><span><i class="sw" style="background:var(--s)"></i>NJ shooting victims per quarter (right axis)</span>` + (view === "all" ? `<span><i class="sw dash"></i>Numbered queue spikes, explained below</span>` : "");
   document.getElementById("legend-queue").innerHTML = qLegend;
   document.getElementById("legend-days").innerHTML = `<span><i class="sw" style="background:var(--d)"></i>Days behind (left axis)</span><span><i class="sw" style="background:var(--s)"></i>NJ shooting victims per quarter (right axis)</span>`;
   document.querySelectorAll("button[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false"));
