@@ -41,6 +41,9 @@
   ul.st li:last-child { margin-bottom: 0; }
   td.nx { min-width: 210px; }
   p.key { margin: 4px 0 10px; }
+  details.more { border-top: 1px solid var(--line); padding: 6px 0; }
+  details.more summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+  details.more[open] summary { margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -63,21 +66,33 @@
   <div class="legend" id="legend-days"></div>
 
   <h2>Why the recent spike</h2>
-  <p>The climb started in November, not overnight. On October 30 the queue was 60 checks and 1 day behind. By November 16 it was 1,890 checks and 5 days behind, and by December 2 it was 2,972 checks and 7 days behind. It peaked at 3,730 checks and 9 days behind on December 14.</p>
-  <p>The State Police have not published a reason for this particular jump. The timing lines up with the holiday stretch: the unit is closed Sundays and state holidays, including Thanksgiving on November 26 and Christmas on December 25. Holiday seasons have produced backlogs before. Last December was smaller, though: the queue peaked at 1,785 checks and 7 days behind on December 29, 2025. This December is closer to the winter 2022–23 backlog, which reached 9 days and about 3,350 checks.</p>
+  <p>The queue climbed through November and peaked at 3,730 checks on December 14. The State Police haven’t given a reason, but holiday closures have caused backlogs before, and this one is about twice last December’s peak.</p>
+  <p class="small">Green line: quarterly NJ shooting victims, from the <a href="https://www.njoag.gov/shooting-data/">NJ Attorney General’s shooting data</a>.</p>
 
-  <h2 id="spikes">Queue spikes marked on the “Since 2020” view</h2>
-  <p class="small muted">Markers 1, 2 and 3 on the checks-waiting chart are the three spikes below.</p>
-  <p class="small muted">The “Since 2020” view plots monthly averages, so a single-day peak sits above the month’s plotted point. Peak figures below are from daily reports.</p>
-  <ol class="spikes small">
-    <li><strong>January 2021: peak of 4,893 waiting on January 11, 2021.</strong> The climb started in late December 2020, peaked five days after January 6, 2021, and was already falling before the January 20 inauguration. News coverage tied the national January 2021 buying surge to January 6, Democrats winning the Senate, and the coming inauguration.</li>
-    <li><strong>April 2021: all-time high of 5,408 waiting on April 17, 2021.</strong> Reporting tied the spring 2021 national surge to stimulus checks, mass shootings, and gun-control talk. Governor Murphy proposed a New Jersey gun-safety package on April 15, 2021, two days before the peak. The climb had started in late March, so the proposal may have added to the rush but did not start it. See the appendix below.</li>
-    <li><strong>Winter 2022–23: queue peak of 3,354 waiting on December 29, 2022; worst delay of 10 days behind on January 3, 2023.</strong> No official explanation was found for this backlog. It lines up with the holiday stretch, when the unit is closed Sundays and state holidays.</li>
-  </ol>
-  <p class="small">These are not the only large spikes. The queue also reached 3,956 waiting on November 9, 2020, and 3,730 waiting on December 14, 2026, both higher than the December 2022 peak. A smaller peak of 2,911 came on October 3, 2022.</p>
+  <details class="more">
+    <summary>Why this spike?</summary>
+    <p>The climb started in November, not overnight. On October 30 the queue was 60 checks and 1 day behind. By November 16 it was 1,890 checks and 5 days behind, and by December 2 it was 2,972 checks and 7 days behind. It peaked at 3,730 checks and 9 days behind on December 14.</p>
+    <p>The State Police have not published a reason for this particular jump. The timing lines up with the holiday stretch: the unit is closed Sundays and state holidays, including Thanksgiving on November 26 and Christmas on December 25. Holiday seasons have produced backlogs before. Last December was smaller, though: the queue peaked at 1,785 checks and 7 days behind on December 29, 2025. This December is closer to the winter 2022–23 backlog, which reached 9 days and about 3,350 checks.</p>
+  </details>
 
-  <h2 id="shootings">New Jersey shooting victims by quarter</h2>
-  <p class="small">The green line on both charts shows <strong>total shooting victims</strong> (people shot, fatal and non-fatal, excluding self-inflicted shootings) per calendar quarter, from the New Jersey Attorney General’s <a href="https://www.njoag.gov/shooting-data/">New Jersey Shooting Data</a> dashboard. Each point is plotted at the middle of its quarter on the “Since 2020” view, and at the end of its quarter on the daily views, using the right-hand axis. The dashboard publishes annual and quarterly totals, not monthly ones, so the line is quarterly. It runs from April 2020 through September 30, 2026; the fourth quarter of 2026 is not yet published. On the “Since May” and “2026” views only the 2026 quarters appear. The quarterly and yearly totals are listed in <a href="#shootings-data">Appendix B</a>.</p>
+  <details class="more" id="spikes">
+    <summary>Earlier spikes</summary>
+    <p class="small muted">Markers 1, 2 and 3 on the checks-waiting chart are the three spikes below.</p>
+    <p class="small muted">The “Since 2020” view plots monthly averages, so a single-day peak sits above the month’s plotted point. Peak figures below are from daily reports.</p>
+    <ol class="spikes small">
+      <li><strong>January 2021: peak of 4,893 waiting on January 11, 2021.</strong> The climb started in late December 2020, peaked five days after January 6, 2021, and was already falling before the January 20 inauguration. News coverage tied the national January 2021 buying surge to January 6, Democrats winning the Senate, and the coming inauguration.</li>
+      <li><strong>April 2021: all-time high of 5,408 waiting on April 17, 2021.</strong> Reporting tied the spring 2021 national surge to stimulus checks, mass shootings, and gun-control talk. Governor Murphy proposed a New Jersey gun-safety package on April 15, 2021, two days before the peak. The climb had started in late March, so the proposal may have added to the rush but did not start it. See the appendix below.</li>
+      <li><strong>Winter 2022–23: queue peak of 3,354 waiting on December 29, 2022; worst delay of 10 days behind on January 3, 2023.</strong> No official explanation was found for this backlog. It lines up with the holiday stretch, when the unit is closed Sundays and state holidays.</li>
+    </ol>
+    <p class="small">These are not the only large spikes. The queue also reached 3,956 waiting on November 9, 2020, and 3,730 waiting on December 14, 2026, both higher than the December 2022 peak. A smaller peak of 2,911 came on October 3, 2022.</p>
+
+  </details>
+
+  <details class="more" id="shootings">
+    <summary>About the shooting-victims line</summary>
+    <p class="small">The green line on both charts shows <strong>total shooting victims</strong> (people shot, fatal and non-fatal, excluding self-inflicted shootings) per calendar quarter, from the New Jersey Attorney General’s <a href="https://www.njoag.gov/shooting-data/">New Jersey Shooting Data</a> dashboard. Each point is plotted at the middle of its quarter on the “Since 2020” view, and at the end of its quarter on the daily views, using the right-hand axis. The dashboard publishes annual and quarterly totals, not monthly ones, so the line is quarterly. It runs from April 2020 through September 30, 2026; the fourth quarter of 2026 is not yet published. On the “Since May” and “2026” views only the 2026 quarters appear. The quarterly and yearly totals are listed in <a href="#shootings-data">Appendix B</a>.</p>
+  </details>
+
   <h2 id="laws">Major New Jersey gun measures, 2020–2026</h2>
   <p class="small key muted">Status markers: ✅ in effect or enacted · ⚖️ court ruling against the law, or challenge still pending · ⏳ pending (court or legislature) · ❌ not law · ❓ could not verify. Court and legislative status checked as of December 23, 2026.</p>
   <div class="tablewrap"><table>
