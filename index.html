@@ -24,6 +24,17 @@
   .legend { display:flex; gap:16px; font-family: system-ui, sans-serif; font-size: 0.9rem; margin: 6px 2px 0; }
   .sw { display:inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
   footer { margin-top: 28px; font-size: 0.92rem; }
+  :root { --s:#1d8a4e; --m:#b8323a; }
+  @media (prefers-color-scheme: dark) { :root { --s:#5fd08c; --m:#ff8a8a; } }
+  .legend { flex-wrap: wrap; row-gap: 4px; }
+  .sw.dash { height: 0; border-top: 2px dashed var(--m); background: none; }
+  ol.spikes, ul.appx { padding-left: 22px; line-height: 1.5; }
+  ol.spikes li, ul.appx li { margin: 4px 0; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; font-size: 0.84rem; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+  td.num { text-align: right; white-space: nowrap; }
+  .small { font-size: 0.88rem; }
   a { color: inherit; }
 </style>
 </head>
@@ -39,17 +50,98 @@
   <p class="muted" id="note"></p>
 
   <h2>Checks waiting in the queue</h2>
-  <div class="chart"><svg id="queue" viewBox="0 0 900 340" role="img" aria-label="Checks waiting in the NJ NICS queue"></svg></div>
+  <div class="chart"><svg id="queue" viewBox="0 0 960 400" role="img" aria-label="Checks waiting in the NJ NICS queue, with New Jersey shooting victims per quarter on the right axis"></svg></div>
+  <div class="legend" id="legend-queue"></div>
 
   <h2>Days behind</h2>
-  <div class="chart"><svg id="days" viewBox="0 0 900 340" role="img" aria-label="Days behind on NJ NICS checks"></svg></div>
+  <div class="chart"><svg id="days" viewBox="0 0 960 360" role="img" aria-label="Days behind on NJ NICS checks, with New Jersey shooting victims per quarter on the right axis"></svg></div>
+  <div class="legend" id="legend-days"></div>
 
   <h2>Why the recent spike</h2>
   <p>The climb started in November, not overnight. On October 30 the queue was 60 checks and 1 day behind. By November 16 it was 1,890 checks and 5 days behind, and by December 2 it was 2,972 checks and 7 days behind. It peaked at 3,730 checks and 9 days behind on December 14.</p>
   <p>The State Police have not published a reason for this particular jump. The timing lines up with the holiday stretch: the unit is closed Sundays and state holidays, including Thanksgiving on November 26 and Christmas on December 25. Holiday seasons have produced backlogs before. Last December was smaller, though: the queue peaked at 1,785 checks and 7 days behind on December 29, 2025. This December is closer to the winter 2022–23 backlog, which reached 9 days and about 3,350 checks.</p>
 
+  <h2 id="spikes">Queue spikes marked on the “Since 2020” view</h2>
+  <p class="small muted">Markers 1, 2 and 3 on the checks-waiting chart are the three spikes below.</p>
+  <p class="small muted">The “Since 2020” view plots monthly averages, so a single-day peak sits above the month’s plotted point. Peak figures below are from daily reports.</p>
+  <ol class="spikes small">
+    <li><strong>January 2021: peak of 4,893 waiting on January 11, 2021.</strong> The climb started in late December 2020, peaked five days after January 6, 2021, and was already falling before the January 20 inauguration. News coverage tied the national January 2021 buying surge to January 6, Democrats winning the Senate, and the coming inauguration.</li>
+    <li><strong>April 2021: all-time high of 5,408 waiting on April 17, 2021.</strong> Reporting tied the spring 2021 national surge to stimulus checks, mass shootings, and gun-control talk. Governor Murphy proposed a New Jersey gun-safety package on April 15, 2021, two days before the peak. The climb had started in late March, so the proposal may have added to the rush but did not start it. See the appendix below.</li>
+    <li><strong>Winter 2022–23: queue peak of 3,354 waiting on December 29, 2022; worst delay of 10 days behind on January 3, 2023.</strong> No official explanation was found for this backlog. It lines up with the holiday stretch, when the unit is closed Sundays and state holidays.</li>
+  </ol>
+  <p class="small">These are not the only large spikes. The queue also reached 3,956 waiting on November 9, 2020, and 3,730 waiting on December 14, 2026, both higher than the December 2022 peak. A smaller peak of 2,911 came on October 3, 2022.</p>
+
+  <h2 id="shootings">New Jersey shooting victims by quarter</h2>
+  <p class="small">The green line on both charts shows <strong>total shooting victims</strong> (people shot, fatal and non-fatal, excluding self-inflicted shootings) per calendar quarter, from the New Jersey Attorney General’s <a href="https://www.njoag.gov/shooting-data/">New Jersey Shooting Data</a> dashboard. Each point is plotted at the middle of its quarter on the “Since 2020” view, and at the end of its quarter on the daily views, using the right-hand axis. The dashboard publishes annual and quarterly totals, not monthly ones, so the line is quarterly. It runs from April 2020 through September 30, 2026; the fourth quarter of 2026 is not yet published. On the “Since May” and “2026” views only the 2026 quarters appear.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Quarter</th><th>Shooting victims</th></tr></thead>
+    <tbody><tr><td>2020 Q2 (Apr–Jun)</td><td class="num">340</td></tr><tr><td>2020 Q3 (Jul–Sep)</td><td class="num">435</td></tr><tr><td>2020 Q4 (Oct–Dec)</td><td class="num">371</td></tr><tr><td>2021 Q1 (Jan–Mar)</td><td class="num">267</td></tr><tr><td>2021 Q2 (Apr–Jun)</td><td class="num">423</td></tr><tr><td>2021 Q3 (Jul–Sep)</td><td class="num">405</td></tr><tr><td>2021 Q4 (Oct–Dec)</td><td class="num">318</td></tr><tr><td>2022 Q1 (Jan–Mar)</td><td class="num">226</td></tr><tr><td>2022 Q2 (Apr–Jun)</td><td class="num">279</td></tr><tr><td>2022 Q3 (Jul–Sep)</td><td class="num">301</td></tr><tr><td>2022 Q4 (Oct–Dec)</td><td class="num">250</td></tr><tr><td>2023 Q1 (Jan–Mar)</td><td class="num">202</td></tr><tr><td>2023 Q2 (Apr–Jun)</td><td class="num">294</td></tr><tr><td>2023 Q3 (Jul–Sep)</td><td class="num">249</td></tr><tr><td>2023 Q4 (Oct–Dec)</td><td class="num">179</td></tr><tr><td>2024 Q1 (Jan–Mar)</td><td class="num">171</td></tr><tr><td>2024 Q2 (Apr–Jun)</td><td class="num">226</td></tr><tr><td>2024 Q3 (Jul–Sep)</td><td class="num">209</td></tr><tr><td>2024 Q4 (Oct–Dec)</td><td class="num">172</td></tr><tr><td>2025 Q1 (Jan–Mar)</td><td class="num">122</td></tr><tr><td>2025 Q2 (Apr–Jun)</td><td class="num">171</td></tr><tr><td>2025 Q3 (Jul–Sep)</td><td class="num">155</td></tr><tr><td>2025 Q4 (Oct–Dec)</td><td class="num">111</td></tr><tr><td>2026 Q1 (Jan–Mar)</td><td class="num">96</td></tr><tr><td>2026 Q2 (Apr–Jun)</td><td class="num">164</td></tr><tr><td>2026 Q3 (Jul–Sep)</td><td class="num">108</td></tr></tbody>
+  </table></div>
+  <div class="tablewrap" style="margin-top:10px"><table>
+    <thead><tr><th>Year</th><th>Shooting victims</th></tr></thead>
+    <tbody><tr><td>2020</td><td class="num">1,303</td></tr><tr><td>2021</td><td class="num">1,413</td></tr><tr><td>2022</td><td class="num">1,056</td></tr><tr><td>2023</td><td class="num">924</td></tr><tr><td>2024</td><td class="num">778</td></tr><tr><td>2025</td><td class="num">559</td></tr><tr><td>2026 Q1-Q3(Jan–Sep, year to date)</td><td class="num">368</td></tr></tbody>
+  </table></div>
+  <p class="small muted">Source: New Jersey Attorney General, New Jersey Shooting Data dashboard, which covers shootings reported to the NJ State Police Regional Operations Intelligence Center from January 1, 2013 through September 30, 2026, as of October 9, 2026. The dashboard’s yearly totals for 2023 (924), 2024 (778) and 2025 (559) match the figures state officials announced in January 2026.</p>
+
+  <h2 id="appendix">Appendix: Governor Murphy’s April 15, 2021 gun safety package</h2>
+  <p class="small">These were proposals announced on April 15, 2021, not necessarily all enacted. Several were later enacted in different form in July 2022; see the table below.</p>
+  <ul class="appx small">
+    <li>A required firearm safety course before getting a purchase permit or firearms ID card</li>
+    <li>Locked storage for guns not in use, or a trigger lock</li>
+    <li>Raising the age to get a firearms ID card for rifles and shotguns from 18 to 21</li>
+    <li>Microstamping on new handguns sold in New Jersey</li>
+    <li>Electronic ammunition sales records reported to the State Police</li>
+    <li>Banning .50 caliber firearms</li>
+    <li>Requiring people who move to New Jersey to get a firearms ID card and register their guns within 30 days</li>
+    <li>Legislation to hold gun makers liable for public harm</li>
+    <li>$10 million for community violence intervention and $2 million for the Rutgers Gun Violence Research Center</li>
+    <li>Standards for school lockdown drills</li>
+  </ul>
+  <p class="small muted">Sources: <a href="https://apnews.com/article/legislature-shootings-new-jersey-violence-newark-7c3246394786c845dfcf292f618f337a">AP</a> and the governor’s release as republished by <a href="https://hudsontv.com/sweeping-gun-safety-package-unveiled-by-governor-murphy/">Hudson TV</a>.</p>
+
+  <h2 id="laws">Major New Jersey gun measures, 2020–2026</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Measure</th><th>Year proposed</th><th>Passed the legislature</th><th>Signed into law</th><th>Current status</th></tr></thead>
+    <tbody>
+      <tr><td>Mandatory firearm safety course before an FID card or first handgun purchase permit</td><td>2021 (April 15 package)</td><td>Yes, 2022</td><td>Yes, July 5, 2022 (P.L. 2022, c.58)</td><td>In effect. Required once, for a course completed within the prior four years. No court ruling blocking it found.</td></tr>
+      <tr><td>Locked storage for guns not in use, or a trigger lock (“Safe Storage of Firearms Act”)</td><td>2021 (April 15 package)</td><td>No. Earlier versions never reached a floor vote; reintroduced January 13, 2026 as A3560 / S1433</td><td>No</td><td>Not law. As of July 2026 the bills were still in committee. The older law on minors’ access to loaded guns remains.</td></tr>
+      <tr><td>Raise the FID card age for rifles and shotguns from 18 to 21</td><td>2021 (April 15 package)</td><td>Partly. Passed the Assembly in 2022 but not the Senate. Reintroduced January 13, 2026 as S1654 / A1481</td><td>No</td><td>Not law. The 2026 bills were referred to committee on introduction, and the FID age remains 18.</td></tr>
+      <tr><td>Microstamping</td><td>2021 (April 15 package)</td><td>Yes, 2022</td><td>Yes, July 5, 2022 (P.L. 2022, c.57)</td><td>In effect, but as incentives and a roster, not a mandate. The Attorney General certified the technology viable in February 2024. NJ.com reported in 2024 that no manufacturer was selling microstamping-enabled guns.</td></tr>
+      <tr><td>Electronic ammunition sales records reported to the State Police</td><td>2021 (April 15 package)</td><td>Yes, 2022</td><td>Yes, July 5, 2022 (P.L. 2022, c.55)</td><td>In effect since February 1, 2023, for handgun ammunition. No court ruling blocking it found.</td></tr>
+      <tr><td>.50 caliber ban</td><td>2021 (April 15 package)</td><td>Yes, 2022</td><td>Yes, July 5, 2022 (P.L. 2022, c.54)</td><td>Enacted: center-fire rifles that fire a .50 BMG cartridge are classed as destructive devices. No court ruling on this provision found; status of any challenge not verified.</td></tr>
+      <tr><td>FID card and gun registration for people who move to New Jersey</td><td>2021 (April 15 package, within 30 days)</td><td>Yes, 2022</td><td>Yes, July 5, 2022 (P.L. 2022, c.52)</td><td>In effect. As enacted, new residents have 60 days, not 30, to apply for an FID card and register handguns brought into the state.</td></tr>
+      <tr><td>Gun maker liability (public nuisance suits by the Attorney General)</td><td>2021 (April 15 package)</td><td>Yes, 2022</td><td>Yes, July 5, 2022 (P.L. 2022, c.56)</td><td>In effect. In <em>NSSF v. Attorney General New Jersey</em> (September 8, 2026) the Third Circuit held the industry group’s challenge can go forward in federal court and sent it back; no ruling on the merits yet.</td></tr>
+      <tr><td>Carry-permit overhaul after <em>Bruen</em> (Chapter 131): drops “justifiable need,” adds fees, four endorsers, training, $300,000 liability insurance, and “sensitive places” limits</td><td>2022</td><td>Yes, 2022</td><td>Yes, December 22, 2022 (P.L. 2022, c.131)</td><td>Under court challenge; final status not settled. A federal district court enjoined several parts, including the insurance mandate and the default rule on carry on private property open to the public. A Third Circuit panel (September 10, 2025) largely sided with the state, but on December 11, 2025 the full court vacated that opinion and agreed to rehear the case en banc. No en banc decision was found as of December 23, 2026, and whether each earlier injunction is currently in force was not verified.</td></tr>
+      <tr><td>Assault firearms ban (1990) and 10-round magazine limit (2018), shown for context</td><td>Before 2020</td><td>Yes (1990; 2018)</td><td>Yes (1990; 2018)</td><td>Struck down by the full Third Circuit on July 17, 2026 (<em>ANJRPC v. Attorney General</em>, with <em>Cheeseman v. Davenport</em>). The court stayed its ruling on August 4, 2026, so the bans remain in effect. The Supreme Court agreed on December 16, 2026 to hear the magazine-limit question.</td></tr>
+      <tr><td>2025–26 laws: crime to possess digital instructions to illegally make firearms; machine gun conversion device penalties; reckless discharge crime; expanded trafficking culpability; reporting of shootings without injury</td><td>2024–2025</td><td>Yes</td><td>Yes, January 12 and January 20, 2026 (P.L. 2025, c.255, c.203, c.363, c.364, c.365)</td><td>Enacted. No court rulings on these found; status of any challenge not verified.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Sources for the table:
+    <a href="https://pub.njleg.gov/Bills/2022/PL22/58_.HTM">P.L. 2022, c.58</a> (training);
+    <a href="https://pub.njleg.state.nj.us/Bills/2022/PL22/52_.HTM">P.L. 2022, c.52</a> (new residents);
+    <a href="https://pub.njleg.gov/Bills/2022/AL22/54_.HTM">P.L. 2022, c.54</a> (.50 caliber);
+    <a href="https://pub.njleg.state.nj.us/Bills/2022/PL22/55_.HTM">P.L. 2022, c.55</a> (ammunition records);
+    <a href="https://pub.njleg.state.nj.us/Bills/2022/PL22/56_.HTM">P.L. 2022, c.56</a> (gun industry liability);
+    <a href="https://pub.njleg.state.nj.us/Bills/2022/PL22/57_.HTM">P.L. 2022, c.57</a> (microstamping);
+    <a href="https://pub.njleg.state.nj.us/Bills/2022/PL22/131_.HTM">P.L. 2022, c.131</a> (carry law);
+    <a href="https://newjerseymonitor.com/2022/07/05/murphy-signs-7-new-gun-laws-in-wake-of-mass-shootings/">New Jersey Monitor, July 5, 2022</a>;
+    <a href="https://apnews.com/article/gun-violence-texas-new-york-shootings-3562ad24b8d06486b0c69b0edc21765b">AP, July 2022</a>;
+    <a href="https://www.nj.com/news/2024/03/tracing-bullets-nj-approves-microstamping-guns-but-nobody-sells-them.html">NJ.com on microstamping</a>;
+    <a href="https://www.news2a.com/new-jersey/nj-institutes-online-handgun-ammo-registration/">News2A on ammunition records</a>;
+    <a href="https://www2.ca3.uscourts.gov/opinarch/231900p.pdf">Koons / Siegel v. Attorney General, Third Circuit panel, Sept. 10, 2025</a>;
+    <a href="https://www2.ca3.uscourts.gov/opinarch/231900po1.pdf">order granting rehearing en banc, Dec. 11, 2025</a>;
+    <a href="https://www2.ca3.uscourts.gov/opinarch/242415p.pdf">ANJRPC / Cheeseman, Third Circuit en banc, July 17, 2026</a>;
+    <a href="https://newjerseymonitor.com/2026/08/04/nj-assault-weapons-ban-supreme-court/">New Jersey Monitor, Aug. 4, 2026 (stay)</a>;
+    <a href="https://www.firearmspolicy.org/cheeseman">FPC case page, Supreme Court grant Dec. 16, 2026</a>;
+    <a href="https://www.aljazeera.com/news/2026/12/17/us-supreme-court-takes-up-new-jersey-magazine-cap-in-major-gun-rights-test">Al Jazeera / Reuters / AP, Dec. 17, 2026</a>;
+    <a href="https://www2.ca3.uscourts.gov/opinarch/252546p.pdf">NSSF v. Attorney General New Jersey, Sept. 8, 2026</a>;
+    <a href="https://www.njleg.gov/bill-search/2026/A3560">A3560</a> and <a href="https://www.njleg.gov/bill-search/2026/S1654">S1654</a> (2026 bills);
+    <a href="https://www.usacarry.com/new-jersey-loses-its-assault-weapons-ban-in-court-so-lawmakers-dust-off-a-five-year-old-bill-targeting-how-you-store-your-guns/">USA Carry, July 24, 2026</a>;
+    <a href="https://pub.njleg.state.nj.us/Bills/2024/PL25/363_.HTM">P.L. 2025, c.363</a> and <a href="https://pub.njleg.state.nj.us/Bills/2024/AL25/364_.HTM">c.364</a>.
+  </p>
+
   <footer class="muted">
-    Source: <a href="https://www.njnics.com/">NJ NICS Research Center</a>, compiled from New Jersey State Police NICS notices. When a day had more than one notice, the later one is used. March and April 2026 have no reports in this history. The “Since 2020” view uses monthly averages. This does not show where one person’s check sits in line.
+    Source: <a href="https://www.njnics.com/">NJ NICS Research Center</a>, compiled from New Jersey State Police NICS notices. When a day had more than one notice, the later one is used. March and April 2026 have no reports in this history. The “Since 2020” view uses monthly averages. This does not show where one person’s check sits in line. Shooting victims: <a href="https://www.njoag.gov/shooting-data/">New Jersey Shooting Data</a>, New Jersey Attorney General.
   </footer>
 </main>
 <script>
@@ -64,24 +156,83 @@ function niceMax(v) {
   const step = v > 4000 ? 1000 : 500;
   return Math.ceil(v / step) * step;
 }
-function draw(svg, values, labels, color, ceiling, unit) {
-  const W=900, H=340, L=62, R=18, T=18, B=46;
+const SHOOT = [["2020-Q2", 340], ["2020-Q3", 435], ["2020-Q4", 371], ["2021-Q1", 267], ["2021-Q2", 423], ["2021-Q3", 405], ["2021-Q4", 318], ["2022-Q1", 226], ["2022-Q2", 279], ["2022-Q3", 301], ["2022-Q4", 250], ["2023-Q1", 202], ["2023-Q2", 294], ["2023-Q3", 249], ["2023-Q4", 179], ["2024-Q1", 171], ["2024-Q2", 226], ["2024-Q3", 209], ["2024-Q4", 172], ["2025-Q1", 122], ["2025-Q2", 171], ["2025-Q3", 155], ["2025-Q4", 111], ["2026-Q1", 96], ["2026-Q2", 164], ["2026-Q3", 108]];
+const SHOOT_CEIL = 500;
+function dayNum(s) {
+  const p = s.split("-").map(Number);
+  return Date.UTC(p[0], p[1] - 1, p[2] || 15) / 86400000;
+}
+function quarterMid(q) {
+  const a = q.split("-Q"); const y = Number(a[0]), qq = Number(a[1]);
+  const m = (qq - 1) * 3 + 2;
+  return Date.UTC(y, m - 1, 15) / 86400000;
+}
+function quarterEnd(q) {
+  const a = q.split("-Q"); const y = Number(a[0]), qq = Number(a[1]);
+  return Date.UTC(y, qq * 3, 0) / 86400000;
+}
+function positions(view, dates) {
+  const t = dates.map(dayNum);
+  return SHOOT.map(([q, v]) => {
+    const target = view === "all" ? quarterMid(q) : quarterEnd(q);
+    if (target < t[0] - 20 || target > t[t.length - 1] + 5) return null;
+    if (target <= t[0]) return { x: 0, v, q };
+    for (let i = 1; i < t.length; i++) {
+      if (t[i] >= target) {
+        const f = (target - t[i - 1]) / (t[i] - t[i - 1] || 1);
+        return { x: (i - 1) + f, v, q };
+      }
+    }
+    return { x: t.length - 1, v, q };
+  }).filter(Boolean);
+}
+const SPIKES = [
+  { month: "2021-01", lines: ["Jan 2021 peak:", "4,893 on Jan 11"], dx: 0 },
+  { month: "2021-04", lines: ["Apr 2021 record:", "5,408 on Apr 17"], dx: 4 },
+  { month: "2022-12", lines: ["Dec 29, 2022 peak:", "3,354; 10 days", "behind by Jan 3, 2023"], dx: 0 }
+];
+function draw(svg, values, labels, color, ceiling, opts) {
+  opts = opts || {};
+  const W = 960, H = opts.spikes ? 400 : 360, L = 62, R = 66, T = opts.spikes ? 70 : 26, B = 46;
   const n = values.length;
-  const x = i => L + (n===1 ? 0 : i * (W-L-R) / (n-1));
-  const y = v => T + (1 - v / ceiling) * (H-T-B);
+  const x = i => L + (n === 1 ? 0 : i * (W - L - R) / (n - 1));
+  const y = v => T + (1 - v / ceiling) * (H - T - B);
+  const y2 = v => T + (1 - v / SHOOT_CEIL) * (H - T - B);
   const ticks = 5;
   let s = "";
-  for (let t=0; t<=ticks; t++) {
+  for (let t = 0; t <= ticks; t++) {
     const val = ceiling * t / ticks;
     const yy = y(val);
     s += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="currentColor" stroke-opacity="0.12"/>`;
-    const txt = unit ? (Math.round(val*10)/10) + unit : Math.round(val).toLocaleString("en-US");
-    s += `<text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="12" font-family="system-ui,sans-serif" fill="currentColor" fill-opacity="0.7">${txt}</text>`;
+    s += `<text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="12" font-family="system-ui,sans-serif" fill="currentColor" fill-opacity="0.7">${Math.round(val).toLocaleString("en-US")}</text>`;
+    const v2 = SHOOT_CEIL * t / ticks;
+    s += `<text x="${W-R+8}" y="${yy+4}" text-anchor="start" font-size="12" font-family="system-ui,sans-serif" fill="${opts.shootColor}">${Math.round(v2)}</text>`;
   }
+  s += `<text transform="translate(${W-8},${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-family="system-ui,sans-serif" fill="${opts.shootColor}">Shooting victims per quarter</text>`;
   let d = "";
-  values.forEach((v,i) => { d += (i?"L":"M") + x(i).toFixed(1) + "," + y(v).toFixed(1) + " "; });
+  values.forEach((v, i) => { d += (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1) + " "; });
   s += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.2"/>`;
-  labels.forEach((lab,i) => {
+  const pts = opts.shoot || [];
+  if (pts.length) {
+    let p = "";
+    pts.forEach((pt, i) => { p += (i ? "L" : "M") + x(pt.x).toFixed(1) + "," + y2(pt.v).toFixed(1) + " "; });
+    s += `<path d="${p}" fill="none" stroke="${opts.shootColor}" stroke-width="2" stroke-dasharray="6 4"/>`;
+    pts.forEach(pt => {
+      s += `<circle cx="${x(pt.x).toFixed(1)}" cy="${y2(pt.v).toFixed(1)}" r="3.6" fill="${opts.shootColor}"><title>${pt.q}: ${pt.v} shooting victims</title></circle>`;
+    });
+  }
+  if (opts.spikes) {
+    SPIKES.forEach(sp => {
+      const i = opts.dates.indexOf(sp.month);
+      if (i < 0) return;
+      const xx = x(i) + sp.dx;
+      s += `<line x1="${xx.toFixed(1)}" y1="${T - 4}" x2="${xx.toFixed(1)}" y2="${H - B}" stroke="${opts.markColor}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+      s += `<path d="M${(xx-5).toFixed(1)},${T-12} L${(xx+5).toFixed(1)},${T-12} L${xx.toFixed(1)},${T-4} Z" fill="${opts.markColor}"/>`;
+      s += `<circle cx="${xx.toFixed(1)}" cy="${T - 24}" r="10" fill="${opts.markColor}"/>`;
+      s += `<text x="${xx.toFixed(1)}" y="${T - 20}" text-anchor="middle" font-size="12" font-family="system-ui,sans-serif" fill="#ffffff" font-weight="700">${SPIKES.indexOf(sp) + 1}</text>`;
+    });
+  }
+  labels.forEach((lab, i) => {
     if (!lab) return;
     s += `<text x="${x(i)}" y="${H-16}" text-anchor="middle" font-size="12" font-family="system-ui,sans-serif" fill="currentColor" fill-opacity="0.75">${lab}</text>`;
   });
@@ -90,10 +241,17 @@ function draw(svg, values, labels, color, ceiling, unit) {
 function show(view) {
   const set = DATA[view];
   document.getElementById("note").textContent = notes[view];
+  const cs = getComputedStyle(document.documentElement);
+  const shootColor = cs.getPropertyValue("--s").trim() || "#1d8a4e";
+  const markColor = cs.getPropertyValue("--m").trim() || "#b8323a";
+  const shoot = positions(view, set.dates);
   const qmax = niceMax(Math.max(...set.queue));
-  draw(document.getElementById("queue"), set.queue, set.labels, getComputedStyle(document.documentElement).getPropertyValue("--q").trim() || "#1f5fbf", qmax, "");
-  draw(document.getElementById("days"), set.days, set.labels, getComputedStyle(document.documentElement).getPropertyValue("--d").trim() || "#c47b12", 10, "");
-  document.querySelectorAll("button[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view===view ? "true" : "false"));
+  draw(document.getElementById("queue"), set.queue, set.labels, cs.getPropertyValue("--q").trim() || "#1f5fbf", qmax, { shoot, shootColor, markColor, spikes: view === "all", dates: set.dates });
+  draw(document.getElementById("days"), set.days, set.labels, cs.getPropertyValue("--d").trim() || "#c47b12", 10, { shoot, shootColor, markColor, spikes: false, dates: set.dates });
+  const qLegend = `<span><i class="sw" style="background:var(--q)"></i>Checks waiting (left axis)</span><span><i class="sw" style="background:var(--s)"></i>NJ shooting victims per quarter (right axis)</span>` + (view === "all" ? `<span><i class="sw dash"></i>Numbered queue spikes, explained below</span>` : "");
+  document.getElementById("legend-queue").innerHTML = qLegend;
+  document.getElementById("legend-days").innerHTML = `<span><i class="sw" style="background:var(--d)"></i>Days behind (left axis)</span><span><i class="sw" style="background:var(--s)"></i>NJ shooting victims per quarter (right axis)</span>`;
+  document.querySelectorAll("button[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false"));
 }
 document.querySelectorAll("button[data-view]").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
 show("recent");
