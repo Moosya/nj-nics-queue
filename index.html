@@ -274,7 +274,7 @@ function show(view) {
   const qmax = niceMax(Math.max(...set.queue));
   draw(document.getElementById("queue"), set.queue, set.labels, cs.getPropertyValue("--q").trim() || "#1f5fbf", qmax, { shoot, shootColor, markColor, spikes: view === "all", dates: set.dates });
   draw(document.getElementById("days"), set.days, set.labels, cs.getPropertyValue("--d").trim() || "#c47b12", 10, { shoot, shootColor, markColor, spikes: false, dates: set.dates });
-  const qLegend = `<span><i class="sw" style="background:var(--q)"></iBackground checks waiting (left axis)</span><span><i class="sw" style="background:var(--s)"></i>NJ shooting victims per quarter (right axis)</span>` + (view === "all" ? `<span><i class="sw dash"></i>Numbered queue spikes, explained below</span>` : "");
+  const qLegend = `<span><i class="sw" style="background:var(--q)"></i>Background checks waiting (left axis)</span><span><i class="sw" style="background:var(--s)"></i>NJ shooting victims per quarter (right axis)</span>` + (view === "all" ? `<span><i class="sw dash"></i>Numbered queue spikes, explained below</span>` : "");
   document.getElementById("legend-queue").innerHTML = qLegend;
   document.getElementById("legend-days").innerHTML = `<span><i class="sw" style="background:var(--d)"></i>Days behind (left axis)</span><span><i class="sw" style="background:var(--s)"></i>NJ shooting victims per quarter (right axis)</span>`;
   document.querySelectorAll("button[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false"));
